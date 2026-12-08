@@ -1,6 +1,8 @@
 // Typed client for the PhishGuard-India FastAPI backend. All verdicts come from the backend; nothing is mocked here.
 
-export const API_BASE = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/$/, "");
+// Empty = same origin: requests go to /api on the frontend, which proxies to the backend (see next.config.ts).
+// Set NEXT_PUBLIC_API_URL only if the browser should call the backend directly.
+export const API_BASE = (process.env.NEXT_PUBLIC_API_URL || "").replace(/\/$/, "");
 
 export type Verdict = "phishing" | "suspicious" | "safe" | "cannot_determine";
 export type Reliability = "high" | "medium" | "low";
@@ -72,7 +74,10 @@ async function request<T>(path: string, init: RequestInit = {}, token?: string |
   try {
     res = await fetch(`${API_BASE}${path}`, { ...init, headers });
   } catch {
-    throw new ApiError(0, `Cannot reach the PhishGuard API at ${API_BASE}. Is the backend running?`);
+    throw new ApiError(0, `Cannot reach the PhishGuard API${API_BASE ? ` at ${API_BASE}` : ""}. Is the backend running?`);
+  }
+  if (res.status >= 500 && res.status !== 503 && !API_BASE && res.headers.get("content-type")?.includes("text/")) {
+    throw new ApiError(res.status, "The backend is not responding. Start it with: cd backend && uvicorn app.main:app --port 8000");
   }
   if (!res.ok) {
     let detail = res.statusText;

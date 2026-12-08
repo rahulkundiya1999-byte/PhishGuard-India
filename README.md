@@ -23,26 +23,45 @@ timelines, the report queue and feedback.
 
 No demo data or hard-coded verdicts: every result in the UI comes from the backend analysis of what was submitted.
 
-## Quick start
+## Run it
+
+### Option A — in your browser with GitHub Codespaces (nothing to install)
+
+1. On the repository page click **Code → Codespaces → Create codespace** (on `main`, or on this branch before it is merged).
+2. Wait for setup to finish (about 2–3 minutes the first time). The app starts automatically and opens in a new tab.
+3. The terminal prints the app address and the analyst password (it is also in `backend/.env`).
+   If the app doesn't open, run `bash scripts/start.sh` in the terminal and open the **Ports** tab → port 3000.
+
+### Option B — on your own computer
 
 Requirements: Python 3.11+ and Node.js 20+.
 
 ```bash
-# 1. Backend (http://localhost:8000, API docs at /docs)
-cd backend
-python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-cp .env.example .env                                     # set analyst username/password + secret key
-uvicorn app.main:app --reload --port 8000
-
-# 2. Frontend (http://localhost:3000)
-cd frontend
-cp .env.example .env.local                               # NEXT_PUBLIC_API_URL=http://localhost:8000
-npm install
-npm run dev
+git clone https://github.com/rahulkundiya1999-byte/PhishGuard-India.git
+cd PhishGuard-India
+bash scripts/setup.sh     # once: installs everything, creates backend/.env with an analyst password
+bash scripts/start.sh     # starts API (:8000) and app (:3000), prints the URLs and login
 ```
 
-Run the tests: `cd backend && pytest` (37 tests: unit, API end-to-end with real fixtures, and the ML train→load round trip).
+On Windows, use Git Bash or WSL for the scripts, or run the steps by hand:
+
+```bash
+cd backend && python -m venv .venv && .venv\Scripts\activate && pip install -r requirements.txt
+copy .env.example .env    # then set the analyst password
+uvicorn app.main:app --port 8000
+# second terminal
+cd frontend && npm ci && npm run dev
+```
+
+The web app forwards `/api/*` to the backend, so only http://localhost:3000 needs to be opened. API docs: http://localhost:8000/docs.
+
+### Automatic checks on GitHub
+
+Every push and pull request runs **GitHub Actions** (`.github/workflows/ci.yml`): backend tests, frontend lint and build,
+and an end-to-end job that starts both servers and analyses a sample scam SMS and QR code through the web app.
+Results are on the repository's **Actions** tab.
+
+Run the tests yourself: `cd backend && pytest` (37 tests).
 
 ## API
 
@@ -122,7 +141,7 @@ A PhishVN-trained model is a Vietnamese URL classifier; it does not validate per
 | `PHISHGUARD_ENABLE_NETWORK_CHECKS` | `false` | Follow redirects of submitted links (outbound requests; private IPs blocked) |
 | `PHISHGUARD_DB` | `backend/data/phishguard.sqlite3` | SQLite database |
 | `PHISHGUARD_MODEL` | `backend/models/url_model.joblib` | URL model bundle |
-| `PHISHGUARD_CORS_ORIGINS` | `http://localhost:3000` | Allowed frontend origins |
+| `PHISHGUARD_CORS_ORIGINS` | `http://localhost:3000` | Allowed origins if the browser calls the API directly |
 
 ## Known limitations
 
