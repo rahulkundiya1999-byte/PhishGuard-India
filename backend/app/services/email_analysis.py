@@ -103,6 +103,7 @@ def parse_eml(data: bytes) -> tuple[EmailMessage, str, list[tuple[str, str]], li
         raise EmailParseError("No e-mail headers found. Upload the raw message (.eml), e.g. via 'Download original' / 'Show original'.")
 
     text_parts: list[str] = []
+    html_texts: list[str] = []
     links: list[tuple[str, str]] = []
     forms: list[str] = []
     attachments: list[str] = []
@@ -130,10 +131,12 @@ def parse_eml(data: bytes) -> tuple[EmailMessage, str, list[tuple[str, str]], li
                 pass
             links += lc.links
             forms += lc.forms
-            text_parts.append(" ".join(" ".join(lc.text_parts).split()))
+            html_texts.append(" ".join(" ".join(lc.text_parts).split()))
         elif ctype.startswith("text/"):
             text_parts.append(content)
-    return msg, "\n".join(t for t in text_parts if t), links, attachments, forms
+    # Prefer the plain-text body; fall back to text extracted from HTML (avoids duplicating multipart/alternative).
+    body_parts = [t for t in text_parts if t.strip()] or [t for t in html_texts if t.strip()]
+    return msg, "\n".join(body_parts), links, attachments, forms
 
 
 def analyze_email(data: bytes) -> EmailFindings:

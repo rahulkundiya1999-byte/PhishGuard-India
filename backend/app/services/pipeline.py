@@ -168,6 +168,9 @@ def evidence_from_qr(data: bytes) -> Evidence:
 
 
 def build_result(ev: Evidence) -> AnalysisResult:
+    if not ev.model.used and not ev.model.note:
+        ev.model = ModelInfo(used=False, note="No URL to score with a model; verdict is based on rule-based evidence only."
+                             if load_model() else "No trained URL model is installed; verdict is based on rule-based evidence only.")
     sig = model_signal(ev.model)
     signals = ev.signals + ([sig] if sig else [])
     verdict, confidence, risk, reliability, reasons, signals = decide(signals, ev.has_content, ev.notes, ev.model)
