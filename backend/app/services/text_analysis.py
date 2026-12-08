@@ -15,7 +15,7 @@ PATTERN_GROUPS: list[tuple[str, str, str, float, str, list[str]]] = [
       r"\b(will be|has been|is|are|get) (blocked|suspended|deactivated|disconnected|closed|terminated|frozen|cancel?led)\b",
       r"\blast (date|day|chance|reminder)\b", r"\bexpir(es|ing|ed) (today|soon|tonight)\b", r"\bfinal (notice|warning)\b", r"\bturant\b|\bjaldi\b"]),
     ("text.kyc_update", "social_engineering", "high", 0.3,
-     "It asks you to update KYC / PAN / Aadhaar details through a link or call, a leading bank-fraud pattern in India. Banks do not ask for this by SMS link.",
+     "It asks you to update KYC / PAN / Aadhaar details through a link or call, a leading bank-fraud pattern in India. Banks do not ask for this through a link in a message.",
      [r"\b(e-?)?kyc\b.*\b(update|pending|expire|verify|complete|suspend|block)", r"\b(update|verify|link)\b.*\b(pan|aadhaa?r|kyc)\b",
       r"\bpan\s*(card)?\b.*\b(block|suspend|update|link)", r"\baadhaa?r\b.*\b(link|update|verify|suspend)"]),
     ("text.credential_request", "credential_theft", "high", 0.35,
