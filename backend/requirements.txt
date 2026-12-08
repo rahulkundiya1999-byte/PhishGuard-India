@@ -1,0 +1,14 @@
+fastapi>=0.115
+uvicorn[standard]>=0.30
+python-multipart>=0.0.9
+pydantic>=2.7
+tldextract>=5.1
+opencv-python-headless>=4.9
+numpy>=1.26
+httpx>=0.27
+# ML training / inference
+scikit-learn>=1.6
+pandas>=2.2
+joblib>=1.4
+# tests
+pytest>=8

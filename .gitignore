@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+# Secrets
+.env
+.env.local
+*.pem
+# Runtime data and model artifacts
+backend/data/*
+!backend/data/.gitkeep
+backend/models/*
+!backend/models/.gitkeep
+*.sqlite3
+*.joblib
+# Datasets
+*.csv
+# OS
+.DS_Store

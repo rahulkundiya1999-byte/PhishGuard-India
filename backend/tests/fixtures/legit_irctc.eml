@@ -1,0 +1,12 @@
+Received: from mail.irctc.co.in (mail.irctc.co.in [198.51.100.20]) by mx.example.in; Mon, 7 Dec 2026 09:00:11 +0530
+Authentication-Results: mx.example.in; spf=pass smtp.mailfrom=irctc.co.in; dkim=pass header.d=irctc.co.in; dmarc=pass header.from=irctc.co.in
+From: IRCTC <ticketadmin@irctc.co.in>
+To: traveller@example.in
+Subject: Booking Confirmation on IRCTC, Train: 12951
+Date: Mon, 7 Dec 2026 09:00:00 +0530
+Message-ID: <xyz789@irctc.co.in>
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+
+<html><body><p>Thank you for using IRCTC's online rail reservation facility. Your ticket details are below.</p>
+<p>Manage your booking at <a href="https://www.irctc.co.in/nget/">https://www.irctc.co.in/nget/</a></p></body></html>

@@ -1,0 +1,24 @@
+Return-Path: <bounce@mailer-notify.top>
+Received: from mailer-notify.top (unknown [203.0.113.7]) by mx.example.in; Mon, 7 Dec 2026 10:02:11 +0530
+Authentication-Results: mx.example.in; spf=fail smtp.mailfrom=mailer-notify.top; dkim=none; dmarc=fail header.from=mailer-notify.top
+From: "HDFC Bank Alerts" <alerts@mailer-notify.top>
+Reply-To: support.hdfc@gmail.com
+To: customer@example.in
+Subject: HDFC Bank: Your NetBanking access will be suspended today
+Date: Mon, 7 Dec 2026 10:02:00 +0530
+Message-ID: <abc123@mailer-notify.top>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="b1"
+
+--b1
+Content-Type: text/plain; charset=utf-8
+
+Dear Customer, your KYC is pending. Update your PAN immediately or your account will be blocked within 24 hours.
+
+--b1
+Content-Type: text/html; charset=utf-8
+
+<html><body><p>Dear Customer, your KYC is pending. Update your PAN immediately or your account will be blocked within 24 hours.</p>
+<p><a href="http://hdfc-netbanking-kyc.top/verify">https://netbanking.hdfcbank.com/login</a></p></body></html>
+
+--b1--
